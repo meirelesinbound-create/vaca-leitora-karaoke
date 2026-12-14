@@ -33,6 +33,11 @@ footer{text-align:center;padding:22px;color:#9b776d;font-size:.85rem}
 body.tv{background:#211b1a;color:white}body.tv header{border-color:#81534b;padding:12px}body.tv .logo{width:90px;max-height:90px;object-fit:cover}body.tv .header-actions,body.tv main .wrap>*:not(#tvView),body.tv footer{display:none!important}body.tv #tvView{display:block!important;max-width:1500px;margin:0 auto;padding:18px 4vw}body.tv #tvView .tv-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:stretch}body.tv #tvView .now-card{min-height:55vh;display:flex;flex-direction:column;justify-content:center;padding:5vw}body.tv #tvView .now-card strong{font-size:clamp(3rem,7vw,7rem)}body.tv #tvView .now-card p{font-size:2rem}body.tv #tvView .next-card{margin:0;padding:30px;background:#382b28;color:white}body.tv #tvView .next-card h3{font-size:1.5rem;color:#ffc7b8}body.tv #tvView .next-card li{font-size:clamp(1.3rem,2.6vw,2.4rem);padding:13px 0;border-bottom:1px solid #73514b}body.tv #tvView .next-card ol{padding-left:30px}body.tv #tvView .tv-empty{font:750 clamp(2rem,5vw,4rem) Fraunces,Georgia,serif;text-align:center;padding:10vh 2vw;color:#ffd8c8}
 @media(max-width:850px){.grid,.side-grid{grid-template-columns:1fr}.song-grid{grid-template-columns:repeat(2,1fr)}.header-actions{position:static;justify-content:center;margin-top:10px}.form-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.wrap{padding:0 13px}.panel{padding:16px;border-radius:20px}.form-grid{grid-template-columns:1fr}.song-grid{grid-template-columns:1fr 1fr}.queue li{grid-template-columns:34px minmax(0,1fr)}.item-actions{grid-column:2;justify-content:flex-start}.song-actions{flex-wrap:wrap}.song-actions button{flex:1}.section-title{font-size:1.4rem}}
+
+.youtube-player{display:none;margin:0 0 22px;background:#211b1a;border-radius:22px;padding:14px;color:white;box-shadow:var(--shadow)}
+.youtube-player.active{display:block}.player-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.player-head h3{margin:0;color:#ffe0d2}.player-frame{position:relative;width:100%;aspect-ratio:16/9;background:#100d0c;border-radius:14px;overflow:hidden}.player-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.player-help{font-size:.82rem;color:#f5d4ca;margin:9px 0 0}
+.yt-config{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px;padding:12px;background:#fff2e8;border-radius:14px}.yt-config input{flex:1;min-width:190px;padding:10px 12px;border:1px solid #e4b9a9;border-radius:10px}.yt-config small{width:100%;color:#92766d}.yt-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.yt-result{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:start;background:white;border:1px solid #efd2c5;border-radius:15px;padding:9px;min-width:0}.yt-result img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:9px}.yt-result h3{font:900 .92rem Nunito,Arial,sans-serif;color:var(--ink);margin:0 0 4px}.yt-result p{font-size:.78rem;color:#8b6d64;margin:0 0 8px}.yt-result .song-actions{padding:0;gap:5px;flex-wrap:wrap}.yt-result .song-actions button{font-size:.72rem;padding:7px 9px}.search-status{margin:10px 0;color:#8b6d64;font-weight:800}.catalog-heading{margin-top:24px}
+@media(max-width:850px){.yt-results{grid-template-columns:1fr 1fr}}@media(max-width:520px){.yt-results{grid-template-columns:1fr}.yt-result{grid-template-columns:100px minmax(0,1fr)}.yt-result img{width:100px}}
 </style></head>
 <body>
 <header>
@@ -62,9 +67,14 @@ body.tv{background:#211b1a;color:white}body.tv header{border-color:#81534b;paddi
 <div class="next-card"><h3>⏭ Próxima</h3><strong id="nextSong">A fila está livre!</strong><p id="nextSinger" style="margin:4px 0 0"></p></div>
 </div>
 </section>
+<section class="youtube-player" id="youtubePlayer" aria-label="Player do YouTube"><div class="player-head"><h3 id="playerTitle">🎬 Karaokê em reprodução</h3><button class="soft tiny" id="closePlayer" type="button">Fechar player ✕</button></div><div class="player-frame"><iframe id="youtubeFrame" title="Vídeo de karaokê do YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="player-help" id="playerHelp">Se o vídeo não puder ser reproduzido aqui, use a opção para abrir diretamente no YouTube.</p><p><a id="openYoutube" href="#" target="_blank" rel="noopener noreferrer" style="color:#ffd2c5;font-weight:900">Abrir este vídeo no YouTube ↗</a></p></section>
 <section class="panel">
 <h2 class="section-title">📚 Estante de músicas</h2>
-<div class="catalog-tools"><input id="searchSongs" type="search" placeholder="Buscar música ou artista…" aria-label="Buscar música ou artista"><select id="categoryFilter" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option><option>MPB</option><option>Sertanejo</option><option>Pop</option><option>Anos 80/90</option><option>Românticas</option></select></div>
+<div class="catalog-tools"><input id="searchSongs" type="search" placeholder="Pesquise qualquer música, artista ou versão…" aria-label="Buscar música no YouTube"><button class="primary" id="youtubeSearch" type="button">🔎 Buscar no YouTube</button></div>
+<div class="yt-config"><input id="youtubeApiKey" type="password" autocomplete="off" placeholder="Chave da API do YouTube (configurar uma vez)"><button class="outline tiny" id="saveYoutubeKey" type="button">Salvar chave</button><small>A busca usa a API oficial do YouTube. A chave fica salva somente neste navegador. <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener noreferrer">Como obter uma chave</a>.</small></div>
+<div id="youtubeStatus" class="search-status" role="status">Pesquise para encontrar opções de karaokê disponíveis no YouTube. Você também pode explorar as sugestões abaixo.</div>
+<div class="yt-results" id="youtubeResults"></div>
+<h2 class="section-title catalog-heading">💿 Sugestões da casa</h2>
 <div class="song-grid" id="catalogGrid"></div>
 </section>
 <section class="side-grid">
@@ -98,7 +108,7 @@ const CATALOG = [
 ["Malandragem","Cássia Eller","MPB"],["Meu Erro","Os Paralamas do Sucesso","Pop"],["Pro Dia Nascer Feliz","Barão Vermelho","Pop"],["Tente Outra Vez","Raul Seixas","MPB"],["Evidências (versão sofrência)","Chitãozinho & Xororó","Românticas"]
 ];
 // ===== FIM DA ÁREA DE PERSONALIZAÇÃO =====
-const $=id=>document.getElementById(id), KEY="vacaLeitoraKaraoke2026";
+const $=id=>document.getElementById(id), KEY="vacaLeitoraKaraoke2026", YT_KEY="vacaLeitoraYoutubeApiKey";
 let state={queue:[],participants:[],applause:{},drawn:[]};
 try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved)state={...state,...saved}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){alert("Não foi possível salvar neste navegador. A fila continua ativa até fechar a página.")}};
@@ -118,6 +128,43 @@ function renderQueue(){
  $("tvEmpty").hidden=!!current;$("tvNext").innerHTML=state.queue.slice(1,4).map(q=>`<li><strong>${esc(q.song)}</strong><br><small>${esc(q.singer)} · ${esc(q.artist)}</small></li>`).join("")||"<li>A próxima estrela pode ser você!</li>";
 }
 $("doneBtn").addEventListener("click",()=>{if(!state.queue.length)return;const q=state.queue.shift();state.drawn.push(q.singer);if(!state.participants.some(p=>p.name.toLowerCase()===q.singer.toLowerCase()))state.participants.push({name:q.singer,done:true});else state.participants.forEach(p=>{if(p.name.toLowerCase()===q.singer.toLowerCase())p.done=true});save();render()});
+
+let activeYoutubeVideo=null;
+function playYoutube(videoId,title){
+ activeYoutubeVideo=videoId;
+ $("playerTitle").textContent="🎬 "+title;
+ $("youtubeFrame").src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(videoId)+"?autoplay=1&rel=0";
+ $("openYoutube").href="https://www.youtube.com/watch?v="+encodeURIComponent(videoId);
+ $("youtubePlayer").classList.add("active");
+ $("youtubePlayer").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("closePlayer").addEventListener("click",()=>{$("youtubeFrame").src="";$("youtubePlayer").classList.remove("active");activeYoutubeVideo=null});
+$("saveYoutubeKey").addEventListener("click",()=>{const k=$("youtubeApiKey").value.trim();if(!k){alert("Cole sua chave da API do YouTube.");return}localStorage.setItem(YT_KEY,k);$("youtubeStatus").textContent="Chave salva neste navegador. Agora você já pode pesquisar.";});
+$("youtubeApiKey").value=localStorage.getItem(YT_KEY)||"";
+async function searchYoutube(){
+ const query=$("searchSongs").value.trim(), key=localStorage.getItem(YT_KEY);
+ if(!query){$("youtubeStatus").textContent="Digite o nome de uma música ou artista para pesquisar.";return}
+ if(!key){$("youtubeStatus").textContent="Para pesquisar no catálogo completo do YouTube, configure sua chave da API no campo acima. Enquanto isso, use as sugestões da casa.";return}
+ $("youtubeStatus").textContent="Buscando opções de karaokê no YouTube…";$("youtubeResults").innerHTML="";
+ try{
+  const params=new URLSearchParams({part:"snippet",type:"video",videoEmbeddable:"true",maxResults:"15",q:query+" karaokê",key});
+  const response=await fetch("https://www.googleapis.com/youtube/v3/search?"+params);
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error?.message||"Não foi possível consultar o YouTube.");
+  const items=(data.items||[]).filter(v=>v.id?.videoId);
+  if(!items.length){$("youtubeStatus").textContent="Não encontramos vídeos incorporáveis para essa busca. Tente outro termo.";return}
+  $("youtubeStatus").textContent=items.length+" opções encontradas no YouTube. Escolha uma para reproduzir aqui ou adicionar à fila.";
+  $("youtubeResults").innerHTML=items.map(v=>{const id=v.id.videoId,title=v.snippet.title,channel=v.snippet.channelTitle,thumb=v.snippet.thumbnails?.medium?.url||v.snippet.thumbnails?.default?.url||"";return '<article class="yt-result"><img src="'+esc(thumb)+'" alt="" loading="lazy"><div><h3>'+esc(title)+'</h3><p>'+esc(channel)+'</p><div class="song-actions"><button class="primary" data-play="'+esc(id)+'" data-title="'+esc(title)+'">▶ Assistir</button><button class="outline" data-queue="'+esc(id)+'" data-title="'+esc(title)+'">＋ Fila</button></div></div></article>'}).join("");
+ }catch(err){$("youtubeStatus").textContent="Erro na busca: "+err.message+". Confira a chave e se a API YouTube Data API v3 está ativada no Google Cloud."}
+}
+$("youtubeSearch").addEventListener("click",searchYoutube);
+$("searchSongs").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();searchYoutube()}});
+$("youtubeResults").addEventListener("click",e=>{
+ const play=e.target.closest("[data-play]"),queue=e.target.closest("[data-queue]");
+ if(play)playYoutube(play.dataset.play,play.dataset.title);
+ if(queue){const title=queue.dataset.title;addSong("A definir",title,"YouTube");playYoutube(queue.dataset.queue,title)}
+});
+
 function renderCatalog(){const term=$("searchSongs").value.toLocaleLowerCase("pt-BR"),cat=$("categoryFilter").value;const data=CATALOG.filter(x=>(!cat||x[2]===cat)&&x.join(" ").toLocaleLowerCase("pt-BR").includes(term));$("catalogGrid").innerHTML=data.map((x,i)=>`<article class="song"><span class="tag">${esc(x[2])}</span><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p><div class="song-actions"><button class="primary" data-add="${CATALOG.indexOf(x)}">＋ Fila</button><button class="outline" data-yt="${CATALOG.indexOf(x)}">▶ YouTube</button></div></article>`).join("")||'<p class="muted">Nenhuma música encontrada. Tente outra busca!</p>'}
 $("searchSongs").addEventListener("input",renderCatalog);$("categoryFilter").addEventListener("change",renderCatalog);
 $("catalogGrid").addEventListener("click",e=>{const a=e.target.closest("[data-add]"),y=e.target.closest("[data-yt]");if(a){const x=CATALOG[+a.dataset.add];addSong("A definir",x[0],x[1])}if(y){const x=CATALOG[+y.dataset.yt];yt(x[0],x[1])}});
