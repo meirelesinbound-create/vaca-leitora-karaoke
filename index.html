@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FBEFD9">
+<title>Vaca Leitora · Noite de Karaokê</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,750&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--coral:#D9453B;--cream:#FBEFD9;--pink:#F6CFC5;--ink:#56352f;--paper:#fffaf0;--line:#e8b6a7;--shadow:0 8px 24px #8c47301a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Nunito,Arial,sans-serif;overflow-x:hidden}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:999px;padding:11px 16px;font-weight:900;transition:transform .16s,box-shadow .16s}button:hover{transform:translateY(-2px)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8c3029;outline-offset:3px}
+.primary{background:var(--coral);color:white;box-shadow:0 4px 0 #a92f28}.soft{background:var(--pink);color:#71342f}.outline{background:transparent;color:var(--coral);border:1.5px solid var(--coral)}.tiny{padding:7px 11px;font-size:.82rem}.muted{color:#92766d}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+header{position:relative;text-align:center;padding:25px 16px 30px;overflow:hidden;border-bottom:2px dashed var(--line)}
+.logo{width:min(290px,72vw);height:auto;display:block;margin:0 auto 5px;animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+h1,h2,h3,.display{font-family:Fraunces,Georgia,serif;color:var(--coral)}h1{font-size:clamp(1.65rem,4vw,2.65rem);margin:5px 0}.subtitle{font-weight:900;letter-spacing:.04em;color:#9a5a4e}
+.header-actions{position:absolute;right:20px;top:20px;display:flex;gap:8px}.header-actions button{font-size:.85rem}
+main{padding:28px 0 70px}.section-title{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:1.65rem}.section-title:after{content:"";height:1px;background:var(--line);flex:1}
+.panel{background:var(--paper);border:1.5px solid var(--line);border-radius:25px;padding:22px;box-shadow:var(--shadow);margin-bottom:24px;position:relative}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.field label{display:block;font-weight:900;font-size:.85rem;margin:0 0 5px;color:#895148}.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid #e4b9a9;border-radius:13px;background:white;color:var(--ink);min-width:0}.form-actions{display:flex;gap:9px;align-items:end;margin-top:12px;flex-wrap:wrap}
+.now-card{background:var(--coral);color:white;border-radius:22px;padding:18px 20px;min-height:145px;position:relative;overflow:hidden}.now-card h3{color:#ffe6d5;margin:0 0 8px;font-size:1rem;text-transform:uppercase;letter-spacing:.08em}.now-card strong{display:block;font:750 clamp(1.4rem,3vw,2.2rem) Fraunces,Georgia,serif;line-height:1.1}.now-card p{margin:7px 0 0;font-weight:800}.next-card{background:#fae0d8;color:var(--ink);border-radius:22px;padding:17px 20px;margin-top:10px}.next-card h3{margin:0 0 5px;font-size:.95rem}.next-card strong{font-size:1.15rem}
+.queue{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:9px}.queue li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px;background:white;border:1px solid #f0d7ca;border-radius:16px}.pos{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:var(--coral);font-weight:1000}.song-title{font-weight:1000}.song-meta{font-size:.86rem;color:#8b6d64}.item-actions{display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.empty{text-align:center;padding:24px 10px;color:#94655b;font-weight:900;font-size:1.05rem}.empty .cow{font-size:2.5rem;display:block;margin-bottom:8px}
+.catalog-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.catalog-tools input,.catalog-tools select{padding:11px 14px;border:1.5px solid #e4b9a9;border-radius:999px;background:white;color:var(--ink)}.catalog-tools input{flex:1;min-width:190px}
+.song-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.song{background:white;border:1px solid #efd2c5;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:7px;min-width:0}.song h3{font:900 1.05rem Nunito,Arial,sans-serif;color:var(--ink);margin:0}.song p{font-size:.85rem;color:#8b6d64;margin:0}.tag{align-self:flex-start;background:#fbe2d9;color:#9d443b;border-radius:99px;padding:3px 9px;font-size:.72rem;font-weight:1000}.song-actions{display:flex;gap:7px;margin-top:auto;padding-top:5px}.song-actions button{font-size:.78rem;padding:8px 11px}
+.side-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.participant-row{display:flex;gap:8px;margin-bottom:12px}.participant-row input{flex:1;min-width:0;padding:11px 13px;border:1.5px solid #e4b9a9;border-radius:14px}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{background:#f8e2d9;border:1px solid #eab9a9;padding:7px 11px;border-radius:999px;font-weight:800;font-size:.84rem}.chip button{padding:0 0 0 6px;background:none;color:var(--coral)}
+.wheel-wrap{text-align:center}.wheel{width:180px;height:180px;margin:10px auto 14px;border-radius:50%;border:8px solid white;box-shadow:0 0 0 2px var(--coral),var(--shadow);background:conic-gradient(#f6cfc5 0 60deg,#fff4df 60deg 120deg,#e98c7f 120deg 180deg,#f6cfc5 180deg 240deg,#fff4df 240deg 300deg,#e98c7f 300deg);display:grid;place-items:center;font-size:3.2rem;transition:transform 2.2s cubic-bezier(.12,.75,.16,1)}.winner{font:750 1.4rem Fraunces,Georgia,serif;color:var(--coral);min-height:32px}
+.rank-list{padding:0;margin:10px 0 0;list-style:none;display:grid;gap:7px}.rank-list li{display:flex;justify-content:space-between;padding:9px 12px;border-radius:12px;background:white;font-weight:900}
+footer{text-align:center;padding:22px;color:#9b776d;font-size:.85rem}
+.decor{position:absolute;pointer-events:none;opacity:.16;color:var(--coral);font-size:28px}.d1{left:4%;top:28%}.d2{right:5%;top:17%}.d3{right:8%;bottom:12%}
+.spot{position:absolute;width:100px;height:70px;background:var(--coral);opacity:.08;border-radius:45% 55% 61% 39% / 45% 37% 63% 55%;transform:rotate(-25deg);pointer-events:none}.spot.a{top:20px;left:-28px}.spot.b{right:-20px;bottom:40px;width:130px;height:90px}
+.note{position:fixed;z-index:-1;color:#d9453b55;font-size:25px;animation:float 8s linear infinite;pointer-events:none}@keyframes float{0%{transform:translateY(105vh) rotate(0)}100%{transform:translateY(-15vh) rotate(25deg)}}
+.tv-only{display:none}
+body.tv{background:#211b1a;color:white}body.tv header{border-color:#81534b;padding:12px}body.tv .logo{width:180px;max-height:90px;object-fit:contain}body.tv .header-actions,body.tv main .wrap>*:not(#tvView),body.tv footer{display:none!important}body.tv #tvView{display:block!important;max-width:1500px;margin:0 auto;padding:18px 4vw}body.tv #tvView .tv-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:stretch}body.tv #tvView .now-card{min-height:55vh;display:flex;flex-direction:column;justify-content:center;padding:5vw}body.tv #tvView .now-card strong{font-size:clamp(3rem,7vw,7rem)}body.tv #tvView .now-card p{font-size:2rem}body.tv #tvView .next-card{margin:0;padding:30px;background:#382b28;color:white}body.tv #tvView .next-card h3{font-size:1.5rem;color:#ffc7b8}body.tv #tvView .next-card li{font-size:clamp(1.3rem,2.6vw,2.4rem);padding:13px 0;border-bottom:1px solid #73514b}body.tv #tvView .next-card ol{padding-left:30px}body.tv #tvView .tv-empty{font:750 clamp(2rem,5vw,4rem) Fraunces,Georgia,serif;text-align:center;padding:10vh 2vw;color:#ffd8c8}
+@media(max-width:850px){.grid,.side-grid{grid-template-columns:1fr}.song-grid{grid-template-columns:repeat(2,1fr)}.header-actions{position:static;justify-content:center;margin-top:10px}.form-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.wrap{padding:0 13px}.panel{padding:16px;border-radius:20px}.form-grid{grid-template-columns:1fr}.song-grid{grid-template-columns:1fr 1fr}.queue li{grid-template-columns:34px minmax(0,1fr)}.item-actions{grid-column:2;justify-content:flex-start}.song-actions{flex-wrap:wrap}.song-actions button{flex:1}.section-title{font-size:1.4rem}}
+</style></head>
+<body>
+<header>
+<div class="header-actions"><button class="soft" id="tvToggle" type="button">📺 Modo TV</button><button class="outline" id="resetBtn" type="button" title="Apagar fila e participantes salvos">Reiniciar noite</button></div>
+<img class="logo" id="brandLogo" alt="Vaca Leitora — clube do livro" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMjYwIj4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDk0NTNCIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0xNzggOTJjLTI1LTI4LTgtNTUgMTItNTQgMTcgMSAyNCAxNyAxOCAzNE0zNDIgOTJjMjUtMjggOC01NS0xMi01NC0xNyAxLTI0IDE3LTE4IDM0Ii8+CjxwYXRoIGQ9Ik0xODAgOTFjLTIyLTEzLTM3LTUtNDQgOWwyMCAyME0zNDAgOTFjMjItMTMgMzctNSA0NCA5bC0yMCAyMCIvPgo8cGF0aCBkPSJNMTY4IDExM2MwLTQ3IDQxLTc4IDkyLTc4czkyIDMxIDkyIDc4djQ1YzAgNTAtMzkgNzgtOTIgNzhzLTkyLTI4LTkyLTc4eiIgZmlsbD0iI0ZCRUZEOSIvPgo8cGF0aCBkPSJNMTkzIDgyYzIwLTIzIDQwLTE5IDQ4LTQtNSAyMC0yNCAyOC00NCAyMk0zMTkgMTI2Yy04IDIxLTI2IDI1LTQzIDE1IDItMTggMTktMzAgMzgtMjciLz4KPHBhdGggZD0iTTIxNSAxMjh2Mk0zMDUgMTI4djJNMjM4IDE1N2MxNCAxMSAzMCAxMSA0NCAwIi8+CjxwYXRoIGQ9Ik0yNTMgMTQ1Yy03LTEwLTIyLTktMjYgMi01IDE0IDEyIDIxIDI2IDEzIDE0IDggMzEgMSAyNi0xMy00LTExLTE5LTEyLTI2LTJ6IiBmaWxsPSIjRjZDRkM1Ii8+CjxwYXRoIGQ9Ik0xOTQgMTkwYy0yOCA1LTQ4IDIxLTU5IDQyTTMyNiAxOTBjMjggNSA0OCAyMSA1OSA0MiIvPgo8cGF0aCBkPSJNMTU0IDIxMmwxMDYtMjIgMTA2IDIyLTEwNiAyNHoiIGZpbGw9IiNGNkNGQzUiLz4KPHBhdGggZD0iTTI2MCAxOTB2NDZNMTU0IDIxMnYtOWwxMDYtMjMgMTA2IDIzdjkiLz4KPHBhdGggZD0iTTIxNyAyMDdsLTQ1IDEwTTMwMyAyMDdsNDUgMTAiLz4KPC9nPgo8dGV4dCB4PSIyNjAiIHk9IjI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjRDk0NTNCIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9ImJvbGQiPlZhY2EgTGVpdG9yYTwvdGV4dD4KPHRleHQgeD0iMjYwIiB5PSIyNTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNEOTQ1M0IiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBsZXR0ZXItc3BhY2luZz0iMiI+Q0xVQkUgRE8gTElWUk88L3RleHQ+Cjwvc3ZnPg==">
+<h1 id="eventTitle">Confraternização 2026 · Noite de Karaokê</h1>
+<div class="subtitle">UM LIVRO NA MÃO, UM MICROFONE NA OUTRA 🎤</div>
+<span class="decor d1">♫</span><span class="decor d2">♪</span><span class="decor d3">📚</span><span class="spot a"></span>
+</header>
+<div class="note" style="left:12%;animation-delay:-3s">♪</div><div class="note" style="left:83%;animation-delay:-6s">♫</div>
+<main><div class="wrap">
+<section class="grid">
+<div class="panel">
+<span class="spot b"></span><h2 class="section-title">🎤 Fila de cantoria</h2>
+<form id="addForm">
+<div class="form-grid">
+<div class="field"><label for="singer">Quem vai cantar?</label><input id="singer" required maxlength="45" placeholder="Seu nome"></div>
+<div class="field"><label for="songName">Nome da música</label><input id="songName" required maxlength="80" placeholder="Aquela que você ama"></div>
+<div class="field"><label for="artist">Artista</label><input id="artist" maxlength="60" placeholder="Quem canta?"></div>
+</div><div class="form-actions"><button class="primary" type="submit">＋ Entrar na fila</button><span class="muted">A ordem pode mudar a qualquer momento!</span></div>
+</form>
+<ul class="queue" id="queueList"></ul><div class="empty" id="emptyQueue"><span class="cow">🐮🎤</span>Ninguém no palco ainda... bora cantar, vaquinhas?</div>
+</div>
+<div class="panel">
+<h2 class="section-title">✨ No palco</h2>
+<div class="now-card" id="nowCard"><h3>🎙️ Cantando agora</h3><strong id="nowSong">O palco está esperando!</strong><p id="nowSinger">A primeira estrela pode ser você.</p><button class="soft tiny" id="doneBtn" style="margin-top:15px;color:#8f342e">Já cantou ✓</button></div>
+<div class="next-card"><h3>⏭ Próxima</h3><strong id="nextSong">A fila está livre!</strong><p id="nextSinger" style="margin:4px 0 0"></p></div>
+</div>
+</section>
+<section class="panel">
+<h2 class="section-title">📚 Estante de músicas</h2>
+<div class="catalog-tools"><input id="searchSongs" type="search" placeholder="Buscar música ou artista…" aria-label="Buscar música ou artista"><select id="categoryFilter" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option><option>MPB</option><option>Sertanejo</option><option>Pop</option><option>Anos 80/90</option><option>Românticas</option></select></div>
+<div class="song-grid" id="catalogGrid"></div>
+</section>
+<section class="side-grid">
+<div class="panel">
+<h2 class="section-title">🎲 Quem canta primeiro?</h2>
+<div class="participant-row"><input id="participantName" maxlength="45" placeholder="Nome da participante"><button class="primary" id="addParticipant">Adicionar</button></div>
+<div class="chips" id="participants"></div>
+<div class="wheel-wrap"><div class="wheel" id="wheel">📖</div><div class="winner" id="winner">Quem vai abrir a noite?</div><button class="primary" id="drawBtn">✨ Sortear participante</button></div>
+<p class="muted" style="font-size:.82rem;text-align:center">Marque quem já cantou para tirar do próximo sorteio.</p>
+</div>
+<div class="panel">
+<h2 class="section-title">👏 Placar de aplausos</h2>
+<p class="muted">A cada apresentação, distribua aplausos para celebrar as estrelas da noite!</p>
+<div id="applauseArea"><p class="empty">Os aplausos começam quando a música tocar. 👏</p></div>
+<h3 style="margin:20px 0 8px">🏆 Mais aplaudidas da noite</h3><ol class="rank-list" id="ranking"></ol>
+</div>
+</section>
+<section id="tvView" class="tv-only">
+<div class="tv-grid"><div class="now-card"><h3>🎙️ Cantando agora</h3><strong id="tvNowSong">O palco está esperando!</strong><p id="tvNowSinger"></p></div><div class="next-card"><h3>⏭ Próximas 3</h3><ol id="tvNext"></ol></div></div>
+<div class="tv-empty" id="tvEmpty" hidden>Ninguém no palco ainda... bora cantar, vaquinhas? 🐮🎤</div>
+</section>
+</div></main><footer>Feito com leite, livros e muito gogó · Vaca Leitora 🐮</footer>
+<script>
+// ===== PERSONALIZE AQUI: nome do evento e catálogo de músicas =====
+const EVENT_TITLE = "Confraternização 2026 · Noite de Karaokê";
+const CATALOG = [
+["Evidências","Chitãozinho & Xororó","Sertanejo"],["Romaria","Renato Teixeira","MPB"],["Dona de Mim","Iza","Pop"],["Anunciação","Alceu Valença","MPB"],["Como Nossos Pais","Elis Regina","MPB"],
+["Trem-Bala","Ana Vilela","MPB"],["Ainda Bem","Marisa Monte","Românticas"],["Velha Infância","Tribalistas","Românticas"],["Fio de Cabelo","Chitãozinho & Xororó","Sertanejo"],["É o Amor","Zezé Di Camargo & Luciano","Sertanejo"],
+["Bohemian Rhapsody","Queen","Pop"],["Dancing Queen","ABBA","Anos 80/90"],["I Will Survive","Gloria Gaynor","Anos 80/90"],["Girls Just Want to Have Fun","Cyndi Lauper","Anos 80/90"],["Like a Prayer","Madonna","Anos 80/90"],
+["Livin’ on a Prayer","Bon Jovi","Anos 80/90"],["Wannabe","Spice Girls","Pop"],["I Want It That Way","Backstreet Boys","Românticas"],["Total Eclipse of the Heart","Bonnie Tyler","Românticas"],["Take On Me","a-ha","Anos 80/90"],
+["Malandragem","Cássia Eller","MPB"],["Meu Erro","Os Paralamas do Sucesso","Pop"],["Pro Dia Nascer Feliz","Barão Vermelho","Pop"],["Tente Outra Vez","Raul Seixas","MPB"],["Evidências (versão sofrência)","Chitãozinho & Xororó","Românticas"]
+];
+// ===== FIM DA ÁREA DE PERSONALIZAÇÃO =====
+const $=id=>document.getElementById(id), KEY="vacaLeitoraKaraoke2026";
+let state={queue:[],participants:[],applause:{},drawn:[]};
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved)state={...state,...saved}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){alert("Não foi possível salvar neste navegador. A fila continua ativa até fechar a página.")}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const yt=(song,artist)=>window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(`${song} ${artist||""} karaokê`)," _blank".trim(),"noopener,noreferrer");
+$("eventTitle").textContent=EVENT_TITLE;
+function addSong(singer,song,artist){state.queue.push({id:Date.now()+Math.random(),singer:singer.trim(),song:song.trim(),artist:(artist||"").trim()});save();render()}
+$("addForm").addEventListener("submit",e=>{e.preventDefault();addSong($("singer").value,$("songName").value,$("artist").value);e.target.reset();$("singer").focus()});
+function renderQueue(){
+ const list=$("queueList");list.innerHTML="";$("emptyQueue").hidden=state.queue.length>0;
+ state.queue.forEach((q,i)=>{const li=document.createElement("li");li.innerHTML=`<span class="pos">${i+1}</span><div><div class="song-title">${esc(q.song)}</div><div class="song-meta">${esc(q.singer)} · ${esc(q.artist||"Artista não informado")}</div></div><div class="item-actions"><button class="outline tiny" data-act="youtube" data-id="${q.id}">▶ YouTube</button><button class="soft tiny" data-act="up" data-id="${q.id}" ${i===0?"disabled":""}>↑</button><button class="soft tiny" data-act="down" data-id="${q.id}" ${i===state.queue.length-1?"disabled":""}>↓</button><button class="outline tiny" data-act="remove" data-id="${q.id}" aria-label="Remover ${esc(q.song)}">✕</button></div>`;list.append(li)});
+ list.onclick=e=>{const b=e.target.closest("button[data-act]");if(!b)return;const i=state.queue.findIndex(q=>String(q.id)===b.dataset.id);if(i<0)return;const a=b.dataset.act;if(a==="youtube")yt(state.queue[i].song,state.queue[i].artist);if(a==="remove")state.queue.splice(i,1);if(a==="up"&&i>0)[state.queue[i-1],state.queue[i]]=[state.queue[i],state.queue[i-1]];if(a==="down"&&i<state.queue.length-1)[state.queue[i+1],state.queue[i]]=[state.queue[i],state.queue[i+1]];save();render()};
+ const current=state.queue[0],next=state.queue[1];$("nowSong").textContent=current?.song||"O palco está esperando!";$("nowSinger").textContent=current?`${current.singer} · ${current.artist||"Artista não informado"}`:"A primeira estrela pode ser você.";
+ $("nextSong").textContent=next?.song||"A fila está livre!";$("nextSinger").textContent=next?`${next.singer} · ${next.artist||""}`:"";
+ $("doneBtn").disabled=!current;$("doneBtn").style.opacity=current?1:.45;
+ $("tvNowSong").textContent=current?.song||"O palco está esperando!";$("tvNowSinger").textContent=current?`${current.singer} · ${current.artist||""}`:"";
+ $("tvEmpty").hidden=!!current;$("tvNext").innerHTML=state.queue.slice(1,4).map(q=>`<li><strong>${esc(q.song)}</strong><br><small>${esc(q.singer)} · ${esc(q.artist)}</small></li>`).join("")||"<li>A próxima estrela pode ser você!</li>";
+}
+$("doneBtn").addEventListener("click",()=>{if(!state.queue.length)return;const q=state.queue.shift();state.drawn.push(q.singer);if(!state.participants.some(p=>p.name.toLowerCase()===q.singer.toLowerCase()))state.participants.push({name:q.singer,done:true});else state.participants.forEach(p=>{if(p.name.toLowerCase()===q.singer.toLowerCase())p.done=true});save();render()});
+function renderCatalog(){const term=$("searchSongs").value.toLocaleLowerCase("pt-BR"),cat=$("categoryFilter").value;const data=CATALOG.filter(x=>(!cat||x[2]===cat)&&x.join(" ").toLocaleLowerCase("pt-BR").includes(term));$("catalogGrid").innerHTML=data.map((x,i)=>`<article class="song"><span class="tag">${esc(x[2])}</span><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p><div class="song-actions"><button class="primary" data-add="${CATALOG.indexOf(x)}">＋ Fila</button><button class="outline" data-yt="${CATALOG.indexOf(x)}">▶ YouTube</button></div></article>`).join("")||'<p class="muted">Nenhuma música encontrada. Tente outra busca!</p>'}
+$("searchSongs").addEventListener("input",renderCatalog);$("categoryFilter").addEventListener("change",renderCatalog);
+$("catalogGrid").addEventListener("click",e=>{const a=e.target.closest("[data-add]"),y=e.target.closest("[data-yt]");if(a){const x=CATALOG[+a.dataset.add];addSong("A definir",x[0],x[1])}if(y){const x=CATALOG[+y.dataset.yt];yt(x[0],x[1])}});
+function renderParticipants(){$("participants").innerHTML=state.participants.map((p,i)=>`<span class="chip" style="${p.done?"opacity:.5;text-decoration:line-through":""}">${esc(p.name)} ${p.done?"✓":""}<button data-toggle="${i}" title="Marcar/desmarcar quem já cantou">↻</button><button data-del="${i}" title="Remover">×</button></span>`).join("")||'<span class="muted">Adicione quem está na festa para participar do sorteio.</span>'}
+function addParticipant(){const n=$("participantName").value.trim();if(!n)return;if(!state.participants.some(p=>p.name.toLowerCase()===n.toLowerCase()))state.participants.push({name:n,done:false});$("participantName").value="";save();render()}
+$("addParticipant").addEventListener("click",addParticipant);$("participantName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addParticipant()}});
+$("participants").addEventListener("click",e=>{const t=e.target.closest("[data-toggle]"),d=e.target.closest("[data-del]");if(t){const p=state.participants[+t.dataset.toggle];p.done=!p.done}if(d)state.participants.splice(+d.dataset.del,1);save();render()});
+let spinning=false;$("drawBtn").addEventListener("click",()=>{const eligible=state.participants.filter(p=>!p.done);if(!eligible.length){$("winner").textContent="Cadastre participantes disponíveis!";return}if(spinning)return;spinning=true;const idx=Math.floor(Math.random()*eligible.length),chosen=eligible[idx];$("wheel").style.transform=`rotate(${1440+Math.random()*360}deg)`;$("drawBtn").disabled=true;setTimeout(()=>{$("winner").textContent=`🎉 ${chosen.name}, o microfone é seu!`;$("wheel").textContent="🎤";spinning=false;$("drawBtn").disabled=false},2200)});
+function renderApplause(){const names=[...new Set([...state.queue.map(q=>q.singer),...state.participants.map(p=>p.name),...Object.keys(state.applause)])];$("applauseArea").innerHTML=names.length?names.map(n=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed #ecd1c5"><strong>${esc(n)}</strong><button class="soft tiny" data-clap="${esc(n)}">👏 ${state.applause[n]||0}</button></div>`).join(""):'<p class="empty">Os aplausos começam quando a música tocar. 👏</p>';
+ const sorted=Object.entries(state.applause).sort((a,b)=>b[1]-a[1]);$("ranking").innerHTML=sorted.length?sorted.map(([n,v])=>`<li><span>${esc(n)}</span><span>👏 ${v}</span></li>`).join(""):'<li class="muted">O primeiro aplauso está esperando!</li>'}
+$("applauseArea").addEventListener("click",e=>{const b=e.target.closest("[data-clap]");if(!b)return;const n=b.dataset.clap;state.applause[n]=(state.applause[n]||0)+1;save();renderApplause()});
+function render(){renderQueue();renderParticipants();renderApplause()}
+$("tvToggle").addEventListener("click",()=>{document.body.classList.toggle("tv");$("tvToggle").textContent=document.body.classList.contains("tv")?"↩ Sair do modo TV":"📺 Modo TV";if(document.body.classList.contains("tv")&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("tv")){document.body.classList.remove("tv");$("tvToggle").textContent="📺 Modo TV"}});
+$("resetBtn").addEventListener("click",()=>{if(confirm("Reiniciar a noite? Isso apaga fila, participantes e aplausos salvos neste navegador.")){state={queue:[],participants:[],applause:{},drawn:[]};save();render();$("winner").textContent="Quem vai abrir a noite?";}});
+renderCatalog();render();
+</script></body></html>
