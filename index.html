@@ -115,7 +115,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){ale
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const yt=(song,artist)=>window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(`${song} ${artist||""} karaokê`)," _blank".trim(),"noopener,noreferrer");
 $("eventTitle").textContent=EVENT_TITLE;
-let selectedYoutube=null;\nfunction addSong(singer,song,artist,video=null){state.queue.push({id:Date.now()+Math.random(),singer:singer.trim(),song:song.trim(),artist:(artist||"").trim(),youtubeId:video?.videoId||null,youtubeTitle:video?.title||null});save();render()}
+let selectedYoutube=null;
+function addSong(singer,song,artist,video=null){state.queue.push({id:Date.now()+Math.random(),singer:singer.trim(),song:song.trim(),artist:(artist||"").trim(),youtubeId:video?.videoId||null,youtubeTitle:video?.title||null});save();render()}
 $("addForm").addEventListener("submit",e=>{e.preventDefault();addSong($("singer").value,$("songName").value,$("artist").value,selectedYoutube);e.target.reset();selectedYoutube=null;$("formYoutubeOptions").innerHTML="";$("selectedYoutube").textContent="";$("singer").focus()});
 function renderQueue(){
  const list=$("queueList");list.innerHTML="";$("emptyQueue").hidden=state.queue.length>0;
@@ -150,7 +151,8 @@ async function searchYoutubeForForm(){
 }
 $("formYoutubeSearch").addEventListener("click",searchYoutubeForForm);
 $("formYoutubeOptions").addEventListener("click",e=>{const b=e.target.closest("[data-select-video]");if(!b)return;selectedYoutube={videoId:b.dataset.selectVideo,title:b.dataset.selectTitle};$("selectedYoutube").textContent="Vídeo selecionado: "+selectedYoutube.title;$("formYoutubeOptions").innerHTML=""});
-\nasync function searchYoutube(){
+
+async function searchYoutube(){
  const query=$("searchSongs").value.trim(), key=localStorage.getItem(YT_KEY);
  if(!query){$("youtubeStatus").textContent="Digite o nome de uma música ou artista para pesquisar.";return}
  if(!key){$("youtubeStatus").textContent="Para pesquisar no catálogo completo do YouTube, configure sua chave da API no campo acima. Enquanto isso, use as sugestões da casa.";return}
